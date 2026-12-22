@@ -1,0 +1,232 @@
+{
+  "info": {
+    "name": "Gradin Courier API",
+    "description": "Postman collection for the Gradin Digital Agency Backend Developer technical test (Master Data Kurir / Courier CRUD API).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "courier_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "List Couriers (Default Sort by Name)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers"]
+        }
+      }
+    },
+    {
+      "name": "List Couriers (Sort by Registered At)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers?sort_by=registered_at&sort_dir=desc",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers"],
+          "query": [
+            { "key": "sort_by", "value": "registered_at" },
+            { "key": "sort_dir", "value": "desc" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Couriers (budi+agung)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers?search=budi+agung",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers"],
+          "query": [
+            { "key": "search", "value": "budi+agung" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Couriers by Level (2,3)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers?level=2,3",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers"],
+          "query": [
+            { "key": "level", "value": "2,3" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Couriers (Combined Filters + Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers?search=budi+agung&level=2,3&sort_by=registered_at&per_page=10&page=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers"],
+          "query": [
+            { "key": "search", "value": "budi+agung" },
+            { "key": "level", "value": "2,3" },
+            { "key": "sort_by", "value": "registered_at" },
+            { "key": "per_page", "value": "10" },
+            { "key": "page", "value": "1" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Show Courier",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers/{{courier_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers", "{{courier_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Courier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fajar Hidayat\",\n  \"phone\": \"081298765432\",\n  \"email\": \"fajar.hidayat@example.com\",\n  \"level\": 3,\n  \"vehicle_type\": \"van\",\n  \"vehicle_plate\": \"L 8888 FJ\",\n  \"address\": \"Jl. Diponegoro No. 55, Surabaya\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/couriers",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers"]
+        }
+      }
+    },
+    {
+      "name": "Update Courier (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fajar Hidayat Updated\",\n  \"phone\": \"081298765432\",\n  \"email\": \"fajar.updated@example.com\",\n  \"level\": 4,\n  \"vehicle_type\": \"car\",\n  \"vehicle_plate\": \"L 8888 FK\",\n  \"address\": \"Jl. Pemuda No. 10, Surabaya\",\n  \"is_active\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/couriers/{{courier_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers", "{{courier_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Partial Update Courier (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"level\": 5\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/couriers/{{courier_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers", "{{courier_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Courier",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/couriers/{{courier_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "couriers", "{{courier_id}}"]
+        }
+      }
+    }
+  ]
+}
