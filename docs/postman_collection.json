@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Gradin Courier API",
+    "name": "backend_kurir_test",
     "description": "Postman collection for the Gradin Digital Agency Backend Developer technical test (Master Data Kurir / Courier CRUD API).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
